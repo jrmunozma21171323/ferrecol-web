@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Ferretería Ferrecol Jamundí</title>
+  <meta name="description" content="Ferretería Ferrecol (Tonos y Colores Ferrecol S.A.S.) en Jamundí, Valle del Cauca. Pinturas Pintuco, herramientas DeWalt y Truper, Sika, Mapei, Corona e IMPADOC. Servicio a domicilio y facturación electrónica.">
+  <meta name="theme-color" content="#0F172A">
+
+  <!-- ============ FUENTES ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ============ TAILWIND CSS (CDN) ============ -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            acero: '#0F172A',
+            naranja: { DEFAULT: '#F97316', hover: '#EA580C' },
+            amarillo: '#EAB308',
+            cian: '#06B6D4',
+            humo: '#F8FAFC',
+            borde: '#E2E8F0',
+            wa: { DEFAULT: '#25D366', hover: '#1EBE5D' }
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Montserrat', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { color-scheme: light; }
+    html, body { background: #F8FAFC; color: #0F172A; }
+    body { overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    section[id] { scroll-margin-top: 84px; }
+    /* Respaldo elegante si una foto no carga (sin conexión o bloqueada) */
+    .img-wrap { background: #E2E8F0; }
+    .img-fb { background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #F97316 140%); }
+    .img-fb > img { opacity: 0; }
+    /* Bandera de color de marca (Tonos y Colores) */
+    .franja-color { background: linear-gradient(90deg, #F97316 0 25%, #EAB308 25% 50%, #06B6D4 50% 75%, #0F172A 75% 100%); }
+    /* Carrusel de marcas: deslizamiento nativo */
+    .marcas-track { scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .marcas-track::-webkit-scrollbar { display: none; }
+    .marcas-track > * { scroll-snap-align: start; }
+    /* Muestras de color */
+    .swatch[aria-pressed="true"] { outline: 3px solid #F97316; outline-offset: 3px; }
+    #pared { transition: fill .5s ease; }
+    /* Menú flotante WhatsApp */
+    #wa-menu { transform-origin: bottom right; transition: opacity .2s, transform .2s; }
+    #wa-menu.cerrado { opacity: 0; transform: scale(.9) translateY(8px); pointer-events: none; }
+    @keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 100% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } }
+    .pulso { animation: pulso 2s infinite; }
+    @media (prefers-reduced-motion: reduce) { .pulso { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+
+<body class="font-sans antialiased">
+
+<!-- =====================================================================
+     1. TOP BAR + NAVBAR STICKY
+     ===================================================================== -->
+<header id="cabecera" class="sticky top-0 z-50">
+  <!-- Barra superior -->
+  <div class="bg-acero text-slate-200 text-[13px]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center md:justify-between gap-x-6 gap-y-1">
+      <p class="hidden md:flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-naranja"></i>Calle 11 # 3 - 65, Belalcázar, Jamundí</p>
+      <p class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-amarillo"></i><span>Lun-Vie: 8am-5pm <span class="text-slate-500">|</span> Sáb: 8am-4pm</span></p>
+      <p class="flex items-center gap-1.5 font-semibold text-white">🚚 Servicio a Domicilio</p>
+    </div>
+  </div>
+
+  <!-- Navegación principal -->
+  <nav class="bg-white/95 backdrop-blur border-b border-borde" aria-label="Principal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-[72px] flex items-center justify-between gap-4">
+      <!-- Logotipo en SVG + texto -->
+      <a href="#inicio" class="flex items-center gap-2.5 shrink-0" aria-label="Ferretería Ferrecol, inicio">
+        <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0F172A"/>
+          <rect x="6" y="28" width="7" height="6" rx="1.5" fill="#F97316"/>
+          <rect x="13" y="28" width="7" height="6" fill="#EAB308"/>
+          <rect x="20" y="28" width="7" height="6" fill="#06B6D4"/>
+          <path d="M11 9h18v5H17v3h10v5H17v4h-6z" fill="#fff"/>
+          <path d="M27 9l6 4v3l-6-2z" fill="#F97316"/>
+        </svg>
+        <span class="leading-none">
+          <span class="block font-display font-extrabold text-[22px] tracking-tight text-acero">FERRECOL</span>
+          <span class="block text-[11px] font-semibold mt-0.5">
+            <span class="text-naranja">Tonos</span> <span class="text-slate-400">y</span> <span class="text-cian">Colores</span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Enlaces escritorio -->
+      <ul class="hidden lg:flex items-center gap-1 text-[15px] font-medium text-slate-700">
+        <li><a href="#inicio" class="px-3 py-2 rounded-lg hover:text-naranja hover:bg-orange-50 transition">Inicio</a></li>
+        <li><a href="#categorias" class="px-3 py-2 rounded-lg hover:text-naranja hover:bg-orange-50 transition">Categorías</a></li>
+        <li><a href="#marcas" class="px-3 py-2 rounded-lg hover:text-naranja hover:bg-orange-50 transition">Marcas</a></li>
+        <li><a href="#pinturas" class="px-3 py-2 rounded-lg hover:text-naranja hover:bg-orange-50 transition">Pinturas</a></li>
+        <li><a href="#contratistas" class="px-3 py-2 rounded-lg hover:text-naranja hover:bg-orange-50 transition">Contratistas</a></li>
+        <li><a href="#ubicacion" class="px-3 py-2 rounded-lg hover:text-naranja hover:bg-orange-50 transition">Ubicación</a></li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/573165796124?text=Hola%20Ferrecol%2C%20quiero%20cotizar%20una%20lista%20de%20materiales." target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2 bg-wa hover:bg-wa-hover text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-sm">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>Cotizar Lista
+        </a>
+        <button id="btn-menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-borde text-acero" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div id="menu-movil" class="lg:hidden hidden border-t border-borde bg-white">
+      <ul class="px-4 py-3 grid gap-1 text-base font-medium text-slate-800">
+        <li><a href="#inicio" class="block px-3 py-3 rounded-lg hover:bg-orange-50">Inicio</a></li>
+        <li><a href="#categorias" class="block px-3 py-3 rounded-lg hover:bg-orange-50">Categorías</a></li>
+        <li><a href="#marcas" class="block px-3 py-3 rounded-lg hover:bg-orange-50">Marcas</a></li>
+        <li><a href="#pinturas" class="block px-3 py-3 rounded-lg hover:bg-orange-50">Pinturas</a></li>
+        <li><a href="#contratistas" class="block px-3 py-3 rounded-lg hover:bg-orange-50">Contratistas</a></li>
+        <li><a href="#ubicacion" class="block px-3 py-3 rounded-lg hover:bg-orange-50">Ubicación</a></li>
+        <li class="pt-2"><a href="https://wa.me/573165796124?text=Hola%20Ferrecol%2C%20quiero%20cotizar%20una%20lista%20de%20materiales." target="_blank" rel="noopener"
+           class="flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white font-semibold px-4 py-3.5 rounded-xl"><i data-lucide="message-circle" class="w-5 h-5"></i>Cotizar Lista por WhatsApp</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="inicio">
+
+<!-- =====================================================================
+     2. HERO
+     ===================================================================== -->
+<section class="relative isolate overflow-hidden bg-acero">
+  <div class="absolute inset-0 -z-10 img-wrap">
+    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1920&q=75"
+         alt="Maestros de obra trabajando en una construcción" class="w-full h-full object-cover" fetchpriority="high">
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/40"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-32 sm:pt-24 sm:pb-40 lg:pt-28 lg:pb-48">
+    <div class="max-w-3xl">
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 backdrop-blur px-4 py-1.5 text-[13px] sm:text-sm font-medium text-white">
+        📍 Jamundí, Valle • Venta al por Mayor, Detal y Domicilios
+      </span>
+      <h1 class="mt-6 font-display font-extrabold text-white text-[34px] leading-[1.08] sm:text-5xl lg:text-6xl tracking-tight">
+        Desde el inicio de tu obra, hasta el final:
+        <span class="block text-naranja mt-1">PRESENTE EN TUS PROYECTOS.</span>
+      </h1>
+      <p class="mt-6 text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+        Respaldo de marcas líderes como <strong class="text-white">Pintuco, DeWalt, Sika, Truper, Corona, Mapei e IMPADOC</strong>, con entrega directa a domicilio en tu obra u hogar en Jamundí y alrededores.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3">
+        <a href="#categorias" class="inline-flex items-center justify-center gap-2 bg-naranja hover:bg-naranja-hover text-white font-semibold text-base px-7 py-4 rounded-xl transition shadow-lg shadow-orange-900/30">
+          <i data-lucide="layout-grid" class="w-5 h-5"></i>Explorar Catálogo
+        </a>
+        <a href="https://wa.me/573165796124?text=Hola%20Ferrecol%2C%20quiero%20pedir%20un%20domicilio%20%2F%20cotizar." target="_blank" rel="noopener"
+           class="inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white font-semibold text-base px-7 py-4 rounded-xl transition shadow-lg shadow-green-900/30">
+          <i data-lucide="truck" class="w-5 h-5"></i>Pedir Domicilio / Cotizar
+        </a>
+      </div>
+      <p class="mt-6 text-sm text-slate-300 italic">"Los sueños los construimos juntos"</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     3. PROPUESTA DE VALOR (superpuesta al Hero)
+     ===================================================================== -->
+<section aria-label="Por qué elegirnos" class="relative z-10 -mt-20 sm:-mt-24 px-4 sm:px-6">
+  <div class="max-w-7xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+    <article class="bg-white rounded-2xl border border-borde p-4 sm:p-6 shadow-xl shadow-slate-900/5 hover:-translate-y-1 transition">
+      <div class="w-12 h-12 rounded-xl bg-orange-50 text-naranja grid place-items-center"><i data-lucide="truck" class="w-6 h-6"></i></div>
+      <h3 class="mt-3 sm:mt-4 font-display font-bold text-[15px] sm:text-lg leading-snug">Servicio a Domicilio</h3>
+      <p class="mt-1.5 text-[13px] sm:text-[15px] text-slate-600">Entregas rápidas en todo Jamundí, directo a tu casa u obra.</p>
+    </article>
+    <article class="bg-white rounded-2xl border border-borde p-4 sm:p-6 shadow-xl shadow-slate-900/5 hover:-translate-y-1 transition">
+      <div class="w-12 h-12 rounded-xl bg-yellow-50 text-amarillo grid place-items-center"><i data-lucide="badge-check" class="w-6 h-6"></i></div>
+      <h3 class="mt-3 sm:mt-4 font-display font-bold text-[15px] sm:text-lg leading-snug">Marcas Originales</h3>
+      <p class="mt-1.5 text-[13px] sm:text-[15px] text-slate-600">Distribuidores de Pintuco, DeWalt, Sika, Corona, Truper, Mapei e IMPADOC.</p>
+    </article>
+    <article class="bg-white rounded-2xl border border-borde p-4 sm:p-6 shadow-xl shadow-slate-900/5 hover:-translate-y-1 transition">
+      <div class="w-12 h-12 rounded-xl bg-slate-100 text-acero grid place-items-center"><i data-lucide="receipt" class="w-6 h-6"></i></div>
+      <h3 class="mt-3 sm:mt-4 font-display font-bold text-[15px] sm:text-lg leading-snug">Facturación Electrónica</h3>
+      <p class="mt-1.5 text-[13px] sm:text-[15px] text-slate-600">Soporte tributario inmediato para empresas y contratistas.</p>
+    </article>
+    <article class="bg-white rounded-2xl border border-borde p-4 sm:p-6 shadow-xl shadow-slate-900/5 hover:-translate-y-1 transition">
+      <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cian grid place-items-center"><i data-lucide="palette" class="w-6 h-6"></i></div>
+      <h3 class="mt-3 sm:mt-4 font-display font-bold text-[15px] sm:text-lg leading-snug">Especialistas en Color</h3>
+      <p class="mt-1.5 text-[13px] sm:text-[15px] text-slate-600">Asesoría personalizada en tonos, pinturas y acabados.</p>
+    </article>
+  </div>
+</section>
+
+<!-- =====================================================================
+     4. MARCAS ALIADAS
+     ===================================================================== -->
+<section id="marcas" class="py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="text-naranja font-semibold text-sm">Marcas aliadas oficiales</p>
+        <h2 class="mt-1 font-display font-extrabold text-3xl sm:text-4xl tracking-tight">Respaldados por las mejores marcas del sector</h2>
+      </div>
+      <div class="flex gap-2">
+        <button class="marcas-nav w-11 h-11 rounded-xl border border-borde bg-white grid place-items-center hover:border-naranja hover:text-naranja transition" data-dir="-1" aria-label="Marcas anteriores"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+        <button class="marcas-nav w-11 h-11 rounded-xl border border-borde bg-white grid place-items-center hover:border-naranja hover:text-naranja transition" data-dir="1" aria-label="Más marcas"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+      </div>
+    </div>
+    <div id="marcas-track" class="marcas-track mt-8 flex gap-4 overflow-x-auto pb-2" tabindex="0" aria-label="Carrusel de marcas"></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     5. TONOS Y COLORES (paleta interactiva)
+     ===================================================================== -->
+<section id="pinturas" class="py-16 sm:py-20 bg-white border-y border-borde relative overflow-hidden">
+  <div class="absolute top-0 inset-x-0 h-1.5 franja-color"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <!-- Vista previa del ambiente -->
+    <div class="order-1">
+      <div class="relative rounded-2xl overflow-hidden border border-borde shadow-xl shadow-slate-900/10 aspect-[4/3] bg-slate-100">
+        <svg viewBox="0 0 800 600" class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vista previa de una sala con la pared pintada del tono seleccionado">
+          <rect id="pared" x="0" y="0" width="800" height="440" fill="#2F6F8F"/>
+          <rect x="0" y="0" width="800" height="440" fill="url(#luz)"/>
+          <defs>
+            <linearGradient id="luz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+            <linearGradient id="piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8A27C"/><stop offset="1" stop-color="#A47E5A"/></linearGradient>
+          </defs>
+          <!-- Ventana -->
+          <rect x="70" y="70" width="170" height="210" rx="6" fill="#fff" opacity=".9"/>
+          <rect x="80" y="80" width="150" height="190" fill="#BAE6FD"/>
+          <rect x="153" y="80" width="4" height="190" fill="#fff"/><rect x="80" y="173" width="150" height="4" fill="#fff"/>
+          <!-- Cuadro -->
+          <rect x="430" y="95" width="200" height="130" rx="4" fill="#fff"/>
+          <rect x="440" y="105" width="180" height="110" fill="#F97316"/>
+          <circle cx="580" cy="135" r="18" fill="#EAB308"/>
+          <path d="M440 215l55-60 40 40 30-25 55 45z" fill="#0F172A" opacity=".85"/>
+          <!-- Zócalo y piso -->
+          <rect x="0" y="430" width="800" height="14" fill="#F1F5F9"/>
+          <rect x="0" y="444" width="800" height="156" fill="url(#piso)"/>
+          <ellipse cx="530" cy="520" rx="240" ry="26" fill="#000" opacity=".12"/>
+          <!-- Sofá -->
+          <rect x="330" y="330" width="400" height="80" rx="22" fill="#E2E8F0"/>
+          <rect x="300" y="380" width="460" height="110" rx="24" fill="#F8FAFC"/>
+          <rect x="300" y="380" width="60" height="110" rx="24" fill="#E2E8F0"/>
+          <rect x="700" y="380" width="60" height="110" rx="24" fill="#E2E8F0"/>
+          <rect x="380" y="352" width="90" height="60" rx="14" fill="#06B6D4"/>
+          <rect x="590" y="352" width="90" height="60" rx="14" fill="#EAB308"/>
+          <rect x="330" y="490" width="12" height="26" fill="#475569"/><rect x="718" y="490" width="12" height="26" fill="#475569"/>
+          <!-- Planta -->
+          <path d="M150 330c-30-60 10-90 20-110 10 30 30 60 0 110z" fill="#15803D"/>
+          <path d="M150 340c40-50 80-40 95-45-15 30-45 60-95 45z" fill="#22C55E"/>
+          <path d="M150 340c-40-40-80-30-95-30 20 30 50 50 95 30z" fill="#16A34A"/>
+          <path d="M115 340h80l-12 100h-56z" fill="#0F172A"/>
+          <!-- Lata de pintura -->
+          <rect x="40" y="470" width="90" height="100" rx="8" fill="#CBD5E1"/>
+          <rect id="lata" x="40" y="495" width="90" height="50" fill="#2F6F8F"/>
+          <ellipse cx="85" cy="470" rx="45" ry="10" fill="#94A3B8"/>
+        </svg>
+        <div class="absolute left-4 bottom-4 right-4 sm:right-auto bg-white/95 backdrop-blur rounded-xl px-4 py-3 shadow-lg flex items-center gap-3">
+          <span id="tono-chip" class="w-10 h-10 rounded-lg ring-1 ring-black/10 shrink-0" style="background:#2F6F8F"></span>
+          <div class="min-w-0">
+            <p class="text-xs text-slate-500">Tono seleccionado</p>
+            <p id="tono-nombre" class="font-display font-bold text-acero truncate">Azul Pacífico</p>
+          </div>
+          <span id="tono-hex" class="ml-auto pl-3 text-xs font-mono text-slate-500">#2F6F8F</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Texto y controles -->
+    <div class="order-2">
+      <span class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amarillo/15 via-orange-100 to-cian/15 px-3 py-1 text-sm font-semibold text-acero">
+        <i data-lucide="paintbrush" class="w-4 h-4 text-naranja"></i>Tonos y Colores
+      </span>
+      <h2 class="mt-3 font-display font-extrabold text-3xl sm:text-4xl tracking-tight">Especialistas en Pintuco y acabados</h2>
+      <p class="mt-3 text-slate-600 text-base sm:text-lg">Prueba un tono en la pared y pídenos la asesoría. Te ayudamos a elegir el producto, calcular galones y dejar el acabado perfecto.</p>
+
+      <p class="mt-6 text-sm font-semibold text-slate-700">1. Elige un tono</p>
+      <div id="swatches" class="mt-3 grid grid-cols-4 sm:grid-cols-8 gap-3" role="group" aria-label="Muestras de color"></div>
+
+      <p class="mt-6 text-sm font-semibold text-slate-700">2. Elige el tipo de producto</p>
+      <div id="productos-pintura" class="mt-3 flex flex-wrap gap-2" role="group" aria-label="Tipo de producto"></div>
+      <p id="producto-desc" class="mt-3 text-[15px] text-slate-600 min-h-[48px]"></p>
+
+      <a id="btn-asesoria" href="#" target="_blank" rel="noopener"
+         class="mt-5 inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white font-semibold px-6 py-4 rounded-xl transition">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>Pedir asesoría de pintura por WhatsApp
+      </a>
+      <p class="mt-3 text-xs text-slate-500">Los colores en pantalla son de referencia. Confirma el tono con la carta física en tienda.</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     6. CATÁLOGO DE CATEGORÍAS
+     ===================================================================== -->
+<section id="categorias" class="py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="text-naranja font-semibold text-sm">Catálogo</p>
+      <h2 class="mt-1 font-display font-extrabold text-3xl sm:text-4xl tracking-tight">Todo para tu obra en un solo lugar</h2>
+      <p class="mt-3 text-slate-600 text-base sm:text-lg">Elige una categoría y te cotizamos por WhatsApp en minutos, con precio de detal o por mayor.</p>
+    </div>
+    <div id="grid-categorias" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     7. B2B: MAESTROS, CONTRATISTAS Y EMPRESAS
+     ===================================================================== -->
+<section id="contratistas" class="relative isolate overflow-hidden bg-acero text-white py-16 sm:py-24">
+  <div class="absolute inset-0 -z-10 img-wrap">
+    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=60" alt="" class="w-full h-full object-cover opacity-15" loading="lazy">
+  </div>
+  <div class="absolute -right-24 -top-24 w-80 h-80 rounded-full bg-naranja/20 blur-3xl -z-10"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-5 gap-10 items-center">
+    <div class="lg:col-span-2">
+      <span class="inline-flex items-center gap-2 rounded-full bg-naranja/15 text-naranja ring-1 ring-naranja/40 px-3 py-1 text-sm font-semibold"><i data-lucide="hard-hat" class="w-4 h-4"></i>Atención prioritaria</span>
+      <h2 class="mt-4 font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-tight tracking-tight">Aliados de Maestros, Contratistas y Empresas</h2>
+      <p class="mt-4 text-slate-300 text-base sm:text-lg">En Tonos y Colores Ferrecol somos aliados perfectos para tu construcción. Envíanos tu lista y nosotros nos encargamos del resto.</p>
+      <div class="mt-6 rounded-2xl bg-white/5 ring-1 ring-white/10 p-5">
+        <p class="text-sm text-slate-400">Razón social</p>
+        <p class="font-display font-bold text-lg">Tonos y Colores Ferrecol S.A.S.</p>
+        <p class="mt-1 text-sm text-slate-300">NIT <span class="font-semibold text-white whitespace-nowrap">901.860.197-1</span></p>
+      </div>
+      <a href="https://wa.me/573165796124?text=Hola%20Ferrecol%2C%20soy%20contratista%20y%20quiero%20enviar%20mi%20lista%20de%20materiales%20para%20cotizar%20(PDF%2Ffoto)." target="_blank" rel="noopener"
+         class="mt-6 inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-naranja hover:bg-naranja-hover text-white font-semibold px-6 py-4 rounded-xl transition">
+        <i data-lucide="file-up" class="w-5 h-5"></i>Enviar lista de materiales
+      </a>
+    </div>
+    <div class="lg:col-span-3 grid sm:grid-cols-2 gap-4">
+      <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:ring-naranja/60 transition">
+        <i data-lucide="building-2" class="w-8 h-8 text-naranja"></i>
+        <h3 class="mt-3 sm:mt-4 font-display font-bold text-[15px] sm:text-lg leading-snug">Obras civiles y proyectos</h3>
+        <p class="mt-1.5 text-slate-300 text-[15px]">Atención prioritaria y un asesor dedicado para tu obra, desde la cimentación hasta los acabados.</p>
+      </div>
+      <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:ring-naranja/60 transition">
+        <i data-lucide="file-text" class="w-8 h-8 text-naranja"></i>
+        <h3 class="mt-3 sm:mt-4 font-display font-bold text-[15px] sm:text-lg leading-snug">Cotización rápida por WhatsApp</h3>
+        <p class="mt-1.5 text-slate-300 text-[15px]">Envía tu lista en PDF o una foto escrita a mano. Respondemos con precios y disponibilidad.</p>
+      </div>
+      <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:ring-naranja/60 transition">
+        <i data-lucide="calendar-clock" class="w-8 h-8 text-naranja"></i>
+        <h3 class="mt-3 sm:mt-4 font-display font-bold text-[15px] sm:text-lg leading-snug">Despacho programado en obra</h3>
+        <p class="mt-1.5 text-slate-300 text-[15px]">Agendamos la entrega a domicilio en tu obra para que tu cuadrilla nunca se quede sin material.</p>
+      </div>
+      <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6 hover:ring-naranja/60 transition">
+        <i data-lucide="receipt" class="w-8 h-8 text-naranja"></i>
+        <h3 class="mt-3 sm:mt-4 font-display font-bold text-[15px] sm:text-lg leading-snug">Facturación electrónica formal</h3>
+        <p class="mt-1.5 text-slate-300 text-[15px]">Factura electrónica a nombre de tu empresa con soporte tributario inmediato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     NOSOTROS / ALIADOS DE TU OBRA
+     ===================================================================== -->
+<section id="nosotros" class="py-16 sm:py-20 bg-white border-b border-borde">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+    <div class="relative">
+      <div class="img-wrap rounded-2xl overflow-hidden aspect-[4/3] shadow-xl shadow-slate-900/10">
+        <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=1200&q=70" alt="Asesora atendiendo en el mostrador de la ferretería" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy">
+      </div>
+      <div class="absolute -bottom-6 left-4 right-4 sm:left-auto sm:-right-4 sm:max-w-xs bg-naranja text-white rounded-2xl p-4 shadow-2xl flex items-start gap-3">
+        <i data-lucide="truck" class="w-7 h-7 shrink-0"></i>
+        <p class="font-display font-bold leading-snug">Servicio a Domicilio y Facturación Electrónica en Jamundí</p>
+      </div>
+    </div>
+    <div class="pt-6 lg:pt-0">
+      <p class="text-naranja font-semibold text-sm">Nosotros</p>
+      <h2 class="mt-1 font-display font-extrabold text-3xl sm:text-4xl tracking-tight">Aliados de tu obra en el centro de Jamundí</h2>
+      <p class="mt-4 text-slate-600 text-base sm:text-lg">Somos Ferretería Ferrecol, una ferretería de barrio con respaldo de grandes marcas. Te atendemos en mostrador con asesoría real, y si lo prefieres llevamos el pedido hasta tu casa u obra.</p>
+      <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-[15px]">
+        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-naranja shrink-0"></i>Venta al por mayor y al detal</li>
+        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-naranja shrink-0"></i>Asesoría en color y acabados</li>
+        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-naranja shrink-0"></i>Domicilios en Jamundí y alrededores</li>
+        <li class="flex gap-2"><i data-lucide="check-circle-2" class="w-5 h-5 text-naranja shrink-0"></i>Facturación electrónica</li>
+      </ul>
+      <p class="mt-6 font-display font-bold text-xl text-acero">"Los sueños los construimos juntos"</p>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     8. UBICACIÓN, HORARIOS Y COTIZADOR
+     ===================================================================== -->
+<section id="ubicacion" class="py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="max-w-2xl">
+      <p class="text-naranja font-semibold text-sm">Ubicación y contacto</p>
+      <h2 class="mt-1 font-display font-extrabold text-3xl sm:text-4xl tracking-tight">Visítanos o pide tu domicilio</h2>
+    </div>
+
+    <div class="mt-10 grid lg:grid-cols-2 gap-8">
+      <!-- Columna izquierda -->
+      <div class="space-y-5 min-w-0">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <a href="https://wa.me/573165796124" target="_blank" rel="noopener" class="group bg-white border border-borde rounded-2xl p-5 flex items-center gap-4 hover:border-wa hover:shadow-lg transition">
+            <span class="w-12 h-12 rounded-xl bg-wa text-white grid place-items-center shrink-0"><i data-lucide="message-circle" class="w-6 h-6"></i></span>
+            <span class="min-w-0"><span class="block text-sm text-slate-500">Asesoría Línea 1</span><span class="block font-display font-bold text-lg whitespace-nowrap">316 579 6124</span></span>
+          </a>
+          <a href="https://wa.me/573046787939" target="_blank" rel="noopener" class="group bg-white border border-borde rounded-2xl p-5 flex items-center gap-4 hover:border-wa hover:shadow-lg transition">
+            <span class="w-12 h-12 rounded-xl bg-wa text-white grid place-items-center shrink-0"><i data-lucide="message-circle" class="w-6 h-6"></i></span>
+            <span class="min-w-0"><span class="block text-sm text-slate-500">Asesoría Línea 2</span><span class="block font-display font-bold text-lg whitespace-nowrap">304 678 7939</span></span>
+          </a>
+        </div>
+
+        <div class="bg-acero text-white rounded-2xl p-6">
+          <h3 class="flex items-center gap-2 font-display font-bold text-lg"><i data-lucide="clock" class="w-5 h-5 text-amarillo"></i>Horarios de Atención</h3>
+          <dl class="mt-4 divide-y divide-white/10 text-[15px]">
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-slate-300">Lunes a Viernes</dt><dd class="font-semibold whitespace-nowrap">8:00 a.m. - 5:00 p.m.</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-slate-300">Sábados</dt><dd class="font-semibold whitespace-nowrap">8:00 a.m. - 4:00 p.m.</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-slate-300">Domingos y Festivos</dt><dd class="font-semibold text-naranja">Cerrado</dd></div>
+          </dl>
+          <p id="estado-tienda" class="mt-4 inline-flex items-center gap-2 text-sm font-medium rounded-full bg-white/10 px-3 py-1"></p>
+        </div>
+
+        <div class="bg-white border border-borde rounded-2xl p-6">
+          <h3 class="flex items-center gap-2 font-display font-bold text-lg"><i data-lucide="map-pin" class="w-5 h-5 text-naranja"></i>Dirección</h3>
+          <p class="mt-2 text-slate-700">Calle 11 # 3 - 65, Barrio Belalcázar / Zona Centro, Jamundí, Valle del Cauca, Colombia.</p>
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <a href="https://www.google.com/maps/search/?api=1&query=Calle%2011%20%23%203-65%2C%20Jamund%C3%AD%2C%20Valle%20del%20Cauca%2C%20Colombia" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border border-borde rounded-xl py-3 font-semibold hover:border-naranja hover:text-naranja transition"><i data-lucide="map" class="w-4 h-4"></i>Google Maps</a>
+            <a href="https://waze.com/ul?q=Calle%2011%20%23%203-65%20Jamund%C3%AD%20Valle%20del%20Cauca&navigate=yes" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 border border-borde rounded-xl py-3 font-semibold hover:border-cian hover:text-cian transition"><i data-lucide="navigation" class="w-4 h-4"></i>Waze</a>
+          </div>
+          <div class="mt-4 rounded-xl overflow-hidden border border-borde aspect-[16/10] bg-slate-100 relative">
+            <a href="https://www.google.com/maps/search/?api=1&query=Calle%2011%20%23%203-65%2C%20Jamund%C3%AD%2C%20Valle%20del%20Cauca%2C%20Colombia" target="_blank" rel="noopener" class="absolute inset-0 grid place-items-center text-center text-slate-500 text-sm p-4"><span><i data-lucide="map-pinned" class="w-8 h-8 mx-auto text-naranja"></i><span class="block mt-2 font-semibold">Ver mapa de Jamundí en Google Maps</span></span></a>
+            <iframe title="Mapa de Ferretería Ferrecol en Jamundí" src="https://www.google.com/maps?q=Calle+11+%233-65,+Jamund%C3%AD,+Valle+del+Cauca,+Colombia&output=embed" class="absolute inset-0 w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: cotizador -->
+      <div class="min-w-0">
+        <form id="form-cotizacion" class="bg-white border border-borde rounded-2xl p-6 sm:p-8 shadow-xl shadow-slate-900/5 lg:sticky lg:top-28" novalidate>
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-orange-50 text-naranja grid place-items-center"><i data-lucide="clipboard-list" class="w-6 h-6"></i></span>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-tight">Arma tu cotización o pedido a domicilio</h3>
+          </div>
+
+          <label for="f-nombre" class="block mt-6 text-sm font-semibold">Nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej: Carlos Gómez" required
+                 class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-naranja focus:border-naranja">
+
+          <fieldset class="mt-5">
+            <legend class="text-sm font-semibold">Tipo de cliente</legend>
+            <div class="mt-2 grid grid-cols-3 gap-2" id="f-tipo">
+              <label class="cursor-pointer"><input type="radio" name="tipo" value="Hogar" class="peer sr-only" checked><span class="block text-center rounded-xl border border-slate-300 py-3 font-medium peer-checked:border-naranja peer-checked:bg-orange-50 peer-checked:text-naranja peer-focus-visible:ring-2 peer-focus-visible:ring-naranja">Hogar</span></label>
+              <label class="cursor-pointer"><input type="radio" name="tipo" value="Maestro" class="peer sr-only"><span class="block text-center rounded-xl border border-slate-300 py-3 font-medium peer-checked:border-naranja peer-checked:bg-orange-50 peer-checked:text-naranja peer-focus-visible:ring-2 peer-focus-visible:ring-naranja">Maestro</span></label>
+              <label class="cursor-pointer"><input type="radio" name="tipo" value="Empresa" class="peer sr-only"><span class="block text-center rounded-xl border border-slate-300 py-3 font-medium peer-checked:border-naranja peer-checked:bg-orange-50 peer-checked:text-naranja peer-focus-visible:ring-2 peer-focus-visible:ring-naranja">Empresa</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-5">
+            <legend class="text-sm font-semibold">¿Requiere domicilio?</legend>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+              <label class="cursor-pointer"><input type="radio" name="domicilio" value="Sí, a domicilio" class="peer sr-only" checked><span class="flex items-center justify-center gap-2 rounded-xl border border-slate-300 py-3 font-medium peer-checked:border-naranja peer-checked:bg-orange-50 peer-checked:text-naranja peer-focus-visible:ring-2 peer-focus-visible:ring-naranja">🚚 Sí</span></label>
+              <label class="cursor-pointer"><input type="radio" name="domicilio" value="Recoge en tienda" class="peer sr-only"><span class="flex items-center justify-center gap-2 rounded-xl border border-slate-300 py-3 font-medium peer-checked:border-naranja peer-checked:bg-orange-50 peer-checked:text-naranja peer-focus-visible:ring-2 peer-focus-visible:ring-naranja">🏪 Recoge en tienda</span></label>
+            </div>
+          </fieldset>
+
+          <div id="bloque-direccion">
+            <label for="f-direccion" class="block mt-5 text-sm font-semibold">Dirección de entrega</label>
+            <input id="f-direccion" name="direccion" type="text" autocomplete="street-address" placeholder="Ej: Cra 10 # 5-20, barrio La Pradera, Jamundí"
+                   class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-naranja focus:border-naranja">
+          </div>
+
+          <label for="f-lista" class="block mt-5 text-sm font-semibold">Lista de materiales</label>
+          <textarea id="f-lista" name="lista" rows="5" required placeholder="Ej:&#10;- 2 bultos de cemento gris&#10;- 1 galón vinilo Pintuco blanco&#10;- 1 Sika impermeabilizante 4 kg"
+                    class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-naranja focus:border-naranja"></textarea>
+
+          <label for="f-linea" class="block mt-5 text-sm font-semibold">Enviar a la línea de WhatsApp</label>
+          <select id="f-linea" name="linea" class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 text-base bg-white focus:outline-none focus:ring-2 focus:ring-naranja">
+            <option value="573165796124">Asesor Ventas 1 · 316 579 6124</option>
+            <option value="573046787939">Asesor Ventas 2 · 304 678 7939</option>
+          </select>
+
+          <p id="f-error" class="hidden mt-4 text-sm font-medium text-red-600" role="alert"></p>
+
+          <button type="submit" class="mt-6 w-full inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white font-semibold text-base px-6 py-4 rounded-xl transition">
+            <i data-lucide="send" class="w-5 h-5"></i>Enviar pedido por WhatsApp
+          </button>
+          <div id="f-ok" class="hidden mt-4 rounded-xl bg-green-50 border border-green-200 p-4 text-sm text-green-800">
+            Tu pedido está listo. Si WhatsApp no se abrió automáticamente,
+            <a id="f-ok-link" href="#" target="_blank" rel="noopener" class="font-semibold underline">ábrelo aquí</a>.
+          </div>
+          <p class="mt-3 text-xs text-slate-500 text-center">Al enviar se abre WhatsApp con tu pedido organizado. Tú decides cuándo mandarlo.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- =====================================================================
+     9. FOOTER
+     ===================================================================== -->
+<footer class="bg-acero text-slate-300 pt-14 pb-28 sm:pb-12">
+  <div class="h-1.5 franja-color -mt-14 mb-14"></div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <p class="font-display font-extrabold text-2xl text-white tracking-tight">FERRECOL</p>
+      <p class="text-sm font-semibold"><span class="text-naranja">Tonos</span> y <span class="text-cian">Colores</span></p>
+      <p class="mt-4 text-sm">Tonos y Colores Ferrecol S.A.S.<br>NIT 901.860.197-1</p>
+      <p class="mt-3 text-sm italic text-slate-400">"En Tonos y Colores Ferrecol somos aliados perfectos para tu construcción"</p>
+    </div>
+    <div>
+      <h4 class="font-display font-bold text-white">Horarios</h4>
+      <ul class="mt-3 space-y-1.5 text-sm">
+        <li>Lunes a Viernes: 8:00 a.m. - 5:00 p.m.</li>
+        <li>Sábados: 8:00 a.m. - 4:00 p.m.</li>
+        <li>Domingos y Festivos: <span class="text-naranja font-semibold">Cerrado</span></li>
+      </ul>
+      <p class="mt-4 text-sm flex items-center gap-2 text-white font-medium"><i data-lucide="truck" class="w-4 h-4 text-naranja"></i>Servicio a Domicilio en Jamundí y alrededores</p>
+    </div>
+    <div>
+      <h4 class="font-display font-bold text-white">Contacto</h4>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li class="flex gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-naranja shrink-0 mt-0.5"></i>Calle 11 # 3 - 65, Barrio Belalcázar / Centro, Jamundí, Valle del Cauca</li>
+        <li><a href="https://wa.me/573165796124" target="_blank" rel="noopener" class="flex gap-2 hover:text-wa"><i data-lucide="message-circle" class="w-4 h-4 text-wa"></i>+57 316 579 6124</a></li>
+        <li><a href="https://wa.me/573046787939" target="_blank" rel="noopener" class="flex gap-2 hover:text-wa"><i data-lucide="message-circle" class="w-4 h-4 text-wa"></i>+57 304 678 7939</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-display font-bold text-white">Síguenos</h4>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a href="https://www.facebook.com/search/top?q=Ferreter%C3%ADa%20Ferrecol%20SAS%20Jamund%C3%AD" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><i data-lucide="facebook" class="w-4 h-4"></i>Ferretería Ferrecol SAS Jamundí</a></li>
+        <li><a href="https://www.instagram.com/ferrecoljamundi/" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><i data-lucide="instagram" class="w-4 h-4"></i>@ferrecoljamundi</a></li>
+        <li><a href="https://www.tiktok.com/@ferrecoljamundi" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><i data-lucide="music-2" class="w-4 h-4"></i>TikTok @ferrecoljamundi</a></li>
+      </ul>
+      <p class="mt-4 text-xs text-slate-400">Marcas aliadas: DeWalt, Pintuco, TRUPER, Sika, Mapei, Corona, IMPADOC.</p>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-2">
+    <p>© <span id="anio">2026</span> Tonos y Colores Ferrecol S.A.S. Todos los derechos reservados.</p>
+    <p>Desde el inicio de tu obra, hasta el final: presente en tus proyectos.</p>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     BOTÓN FLOTANTE WHATSAPP MULTI-LÍNEA
+     ===================================================================== -->
+<div class="fixed z-50 right-4 bottom-4 sm:right-6 sm:bottom-6" style="margin-bottom:env(safe-area-inset-bottom,0px)">
+  <div id="wa-menu" class="cerrado absolute bottom-20 right-0 w-[min(300px,calc(100vw-2rem))] bg-white rounded-2xl shadow-2xl border border-borde overflow-hidden" role="menu" aria-label="Elige un asesor">
+    <div class="bg-wa text-white px-5 py-4">
+      <p class="font-display font-bold">¿Con quién quieres hablar?</p>
+      <p class="text-sm text-green-50">Respondemos en horario de atención</p>
+    </div>
+    <a href="https://wa.me/573165796124?text=Hola%20Ferrecol%2C%20necesito%20asesor%C3%ADa." target="_blank" rel="noopener" role="menuitem" class="flex items-center gap-3 px-5 py-4 hover:bg-green-50 border-b border-borde">
+      <span class="w-10 h-10 rounded-full bg-acero text-white grid place-items-center font-bold">1</span>
+      <span><span class="block font-semibold">Asesor Ventas 1</span><span class="block text-sm text-slate-500">316 579 6124</span></span>
+    </a>
+    <a href="https://wa.me/573046787939?text=Hola%20Ferrecol%2C%20necesito%20asesor%C3%ADa." target="_blank" rel="noopener" role="menuitem" class="flex items-center gap-3 px-5 py-4 hover:bg-green-50">
+      <span class="w-10 h-10 rounded-full bg-naranja text-white grid place-items-center font-bold">2</span>
+      <span><span class="block font-semibold">Asesor Ventas 2</span><span class="block text-sm text-slate-500">304 678 7939</span></span>
+    </a>
+  </div>
+  <button id="wa-fab" class="pulso w-16 h-16 rounded-full bg-wa hover:bg-wa-hover text-white grid place-items-center shadow-xl transition" aria-label="Abrir WhatsApp" aria-expanded="false" aria-controls="wa-menu">
+    <svg id="wa-ico" viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.42 9.42 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.98 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.2-4.24 9.43-9.46 9.43zm8.04-17.47A11.3 11.3 0 0 0 12.04.7C5.77.7.66 5.8.66 12.08c0 2 .52 3.96 1.52 5.69L.57 23.3l5.67-1.49a11.36 11.36 0 0 0 5.8 1.48h.01c6.27 0 11.38-5.1 11.38-11.38 0-3.04-1.18-5.9-3.35-8.05z"/></svg>
+    <i id="wa-x" data-lucide="x" class="w-7 h-7 hidden"></i>
+  </button>
+</div>
+
+<!-- ============ LUCIDE ICONS ============ -->
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+
+<!-- ============ JAVASCRIPT ============ -->
+<script>
+{
+  /* ---------- Datos ---------- */
+  const WA1 = '573165796124';
+  const wa = (num, txt) => `https://wa.me/${num}?text=${encodeURIComponent(txt)}`;
+  const UNS = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=70`;
+
+  const marcas = [
+    { nombre: 'DeWalt',  esp: 'Herramienta eléctrica profesional', bg: '#FEBD17', fg: '#111111' },
+    { nombre: 'Pintuco', esp: 'Pinturas, vinilos y esmaltes',     bg: '#0B3D91', fg: '#FFFFFF' },
+    { nombre: 'TRUPER',  esp: 'Herramienta manual y eléctrica',    bg: '#F26B21', fg: '#FFFFFF' },
+    { nombre: 'Sika',    esp: 'Impermeabilización y aditivos',     bg: '#FFD200', fg: '#C8102E' },
+    { nombre: 'Mapei',   esp: 'Pegantes, morteros y boquillas',    bg: '#0057A8', fg: '#FFFFFF' },
+    { nombre: 'Corona',  esp: 'Grifería, sanitarios y acabados',   bg: '#E4002B', fg: '#FFFFFF' },
+    { nombre: 'IMPADOC', esp: 'Estucos, pegantes y construcción',  bg: '#0F172A', fg: '#EAB308' }
+  ];
+
+  const categorias = [
+    { titulo: 'Pinturas y Acabados', icono: 'paint-roller', img: '1525909002-1b05e0c869d8',
+      alt: 'Rodillos de pintura con colores vivos',
+      items: ['Vinilos y esmaltes Pintuco', 'Estucos IMPADOC', 'Brochas, rodillos y bandejas', 'Impermeabilizantes Sika'] },
+    { titulo: 'Materiales y Pegantes de Construcción', icono: 'brick-wall', img: '1541888946425-d81bb19240f5',
+      alt: 'Estructura de obra en construcción',
+      items: ['Cemento gris y blanco', 'Pegantes y morteros Mapei', 'Aditivos y sellos Sika', 'Varilla, alambre y ladrillo'] },
+    { titulo: 'Herramientas Eléctricas y Manuales', icono: 'drill', img: '1572981779307-38b8cabb2407',
+      alt: 'Taladro inalámbrico amarillo',
+      items: ['Taladros y pulidoras DeWalt', 'Herramienta manual Truper', 'Discos, brocas y puntas', 'Cajas y organizadores'] },
+    { titulo: 'Plomería y Grifería', icono: 'droplets', img: '1607472586893-edb57bdc0e39',
+      alt: 'Tuberías y llaves de paso',
+      items: ['Tubería y accesorios PVC', 'Grifería y sanitarios Corona', 'Llaves de paso y registros', 'Soldadura y limpiador PVC'] },
+    { titulo: 'Eléctricos e Iluminación', icono: 'zap', img: '1544724569-5f546fd6f2b5',
+      alt: 'Tablero eléctrico con breakers',
+      items: ['Cable y alambre eléctrico', 'Breakers y tableros', 'Bombillos y paneles LED', 'Tomas, interruptores y canaletas'] },
+    { titulo: 'Vidrios, Sellantes y Cerrajería', icono: 'key-round', img: '1582139329536-e7284fece509',
+      alt: 'Cerradura de seguridad metálica',
+      items: ['Cerraduras y candados', 'Siliconas y sellantes Sika', 'Bisagras y herrajes', 'Vidrio y espejo a la medida'] }
+  ];
+
+  const tonos = [
+    { n: 'Azul Pacífico',    h: '#2F6F8F' },
+    { n: 'Blanco Hueso',     h: '#EFE8DA' },
+    { n: 'Terracota Valle',  h: '#C2603A' },
+    { n: 'Verde Salvia',     h: '#8FA98A' },
+    { n: 'Amarillo Girasol', h: '#EAB308' },
+    { n: 'Turquesa Caribe',  h: '#06B6D4' },
+    { n: 'Gris Concreto',    h: '#8A9099' },
+    { n: 'Rosa Palo',        h: '#E3B7B0' }
+  ];
+
+  const productos = [
+    { n: 'Vinilo',             d: 'Para muros interiores y exteriores. Acabado mate, lavable y de alto cubrimiento. Un galón rinde unos 20 a 30 m² por mano.' },
+    { n: 'Esmalte',            d: 'Para puertas, rejas y madera. Acabado brillante o semibrillante, resistente a la humedad y al roce.' },
+    { n: 'Impermeabilizante',  d: 'Sika y Pintuco para techos, terrazas y muros expuestos a la lluvia. Protege contra filtraciones.' },
+    { n: 'Estuco',             d: 'Estucos IMPADOC para emparejar y dejar la pared lista y lisa antes de pintar.' }
+  ];
+
+  /* ---------- Render: marcas ---------- */
+  const track = document.getElementById('marcas-track');
+  track.innerHTML = marcas.map(m => `
+    <article class="shrink-0 w-[220px] sm:w-[240px] bg-white rounded-2xl border border-borde p-5 hover:border-naranja hover:shadow-lg transition">
+      <div class="h-20 rounded-xl grid place-items-center" style="background:${m.bg}">
+        <span class="font-display font-extrabold text-2xl tracking-tight" style="color:${m.fg}">${m.nombre}</span>
+      </div>
+      <p class="mt-4 font-display font-bold">${m.nombre}</p>
+      <p class="text-sm text-slate-600">${m.esp}</p>
+    </article>`).join('');
+  document.querySelectorAll('.marcas-nav').forEach(b => b.addEventListener('click', () => {
+    track.scrollBy({ left: Number(b.dataset.dir) * 260, behavior: 'smooth' });
+  }));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') track.scrollBy({ left: 260, behavior: 'smooth' });
+    if (e.key === 'ArrowLeft') track.scrollBy({ left: -260, behavior: 'smooth' });
+  });
+
+  /* ---------- Render: categorías ---------- */
+  document.getElementById('grid-categorias').innerHTML = categorias.map(c => `
+    <article class="group bg-white rounded-2xl border border-borde overflow-hidden flex flex-col hover:shadow-xl hover:border-naranja/50 transition">
+      <div class="relative">
+        <div class="img-wrap h-48 w-full overflow-hidden">
+          <img src="${UNS(c.img)}" alt="${c.alt}" class="h-48 w-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+        </div>
+        <span class="absolute -bottom-6 left-5 w-12 h-12 rounded-xl bg-naranja text-white grid place-items-center shadow-lg ring-4 ring-white">
+          <i data-lucide="${c.icono}" class="w-6 h-6"></i>
+        </span>
+      </div>
+      <div class="p-5 pt-9 flex flex-col flex-1">
+        <h3 class="font-display font-bold text-lg leading-snug">${c.titulo}</h3>
+        <ul class="mt-3 space-y-1.5 text-[15px] text-slate-600 flex-1">
+          ${c.items.map(i => `<li class="flex gap-2"><i data-lucide="check" class="w-4 h-4 mt-1 text-naranja shrink-0"></i>${i}</li>`).join('')}
+        </ul>
+        <a href="${wa(WA1, `Hola Ferrecol, quiero cotizar productos de la categoría: ${c.titulo}.`)}" target="_blank" rel="noopener"
+           class="mt-5 inline-flex items-center justify-center gap-2 bg-wa hover:bg-wa-hover text-white font-semibold py-3 rounded-xl transition">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>Cotizar por WhatsApp
+        </a>
+      </div>
+    </article>`).join('');
+
+  /* ---------- Paleta interactiva ---------- */
+  let tonoSel = tonos[0], prodSel = productos[0];
+  const sw = document.getElementById('swatches');
+  sw.innerHTML = tonos.map((t, i) => `
+    <button type="button" class="swatch aspect-square rounded-xl ring-1 ring-black/10 hover:scale-110 transition" style="background:${t.h}"
+            data-i="${i}" aria-pressed="${i === 0}" title="${t.n}" aria-label="${t.n}"></button>`).join('');
+  const pp = document.getElementById('productos-pintura');
+  pp.innerHTML = productos.map((p, i) => `
+    <button type="button" data-i="${i}" aria-pressed="${i === 0}" class="prod px-4 py-2.5 rounded-full border text-sm font-semibold transition
+      aria-pressed:bg-acero aria-pressed:text-white aria-pressed:border-acero border-slate-300 hover:border-naranja">${p.n}</button>`).join('');
+
+  const pintar = () => {
+    document.getElementById('pared').setAttribute('fill', tonoSel.h);
+    document.getElementById('lata').setAttribute('fill', tonoSel.h);
+    document.getElementById('tono-chip').style.background = tonoSel.h;
+    document.getElementById('tono-nombre').textContent = tonoSel.n;
+    document.getElementById('tono-hex').textContent = tonoSel.h;
+    document.getElementById('producto-desc').textContent = prodSel.d;
+    document.getElementById('btn-asesoria').href = wa(WA1,
+      `Hola Ferrecol, quiero asesoría de pintura. Me interesa el tono "${tonoSel.n}" (${tonoSel.h}) en ${prodSel.n.toLowerCase()}.`);
+  };
+  sw.addEventListener('click', e => {
+    const b = e.target.closest('.swatch'); if (!b) return;
+    sw.querySelectorAll('.swatch').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true'); tonoSel = tonos[+b.dataset.i]; pintar();
+  });
+  pp.addEventListener('click', e => {
+    const b = e.target.closest('.prod'); if (!b) return;
+    pp.querySelectorAll('.prod').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', 'true'); prodSel = productos[+b.dataset.i]; pintar();
+  });
+  pintar();
+
+  /* ---------- Menú móvil ---------- */
+  const btnMenu = document.getElementById('btn-menu');
+  const menu = document.getElementById('menu-movil');
+  btnMenu.addEventListener('click', () => {
+    const abierto = menu.classList.toggle('hidden') === false;
+    btnMenu.setAttribute('aria-expanded', abierto);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.add('hidden'); btnMenu.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Botón flotante WhatsApp ---------- */
+  const fab = document.getElementById('wa-fab');
+  const waMenu = document.getElementById('wa-menu');
+  const toggleWa = (forzarCerrar) => {
+    const cerrar = forzarCerrar || !waMenu.classList.contains('cerrado');
+    waMenu.classList.toggle('cerrado', cerrar);
+    fab.setAttribute('aria-expanded', !cerrar);
+    fab.classList.toggle('pulso', cerrar);
+    document.getElementById('wa-ico').classList.toggle('hidden', !cerrar);
+    document.getElementById('wa-x').classList.toggle('hidden', cerrar);
+  };
+  fab.addEventListener('click', e => { e.stopPropagation(); toggleWa(); });
+  document.addEventListener('click', e => { if (!waMenu.contains(e.target)) toggleWa(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleWa(true); });
+
+  /* ---------- Formulario de cotización ---------- */
+  const form = document.getElementById('form-cotizacion');
+  const bloqueDir = document.getElementById('bloque-direccion');
+  form.addEventListener('change', () => {
+    bloqueDir.classList.toggle('hidden', form.domicilio.value !== 'Sí, a domicilio');
+  });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const err = document.getElementById('f-error');
+    const nombre = form.nombre.value.trim();
+    const lista = form.lista.value.trim();
+    if (!nombre || !lista) {
+      err.textContent = !nombre ? 'Escribe tu nombre para continuar.' : 'Agrega al menos un material a la lista.';
+      err.classList.remove('hidden');
+      (!nombre ? form.nombre : form.lista).focus();
+      return;
+    }
+    err.classList.add('hidden');
+    const domicilio = form.domicilio.value;
+    const lineas = [
+      '*NUEVO PEDIDO / COTIZACIÓN - FERRECOL*',
+      '',
+      `*Nombre:* ${nombre}`,
+      `*Tipo de cliente:* ${form.tipo.value}`,
+      `*Entrega:* ${domicilio}`
+    ];
+    if (domicilio === 'Sí, a domicilio' && form.direccion.value.trim()) lineas.push(`*Dirección:* ${form.direccion.value.trim()}`);
+    lineas.push('', '*Lista de materiales:*', lista, '', 'Enviado desde la página web.');
+    const url = wa(form.linea.value, lineas.join('\n'));
+    document.getElementById('f-ok-link').href = url;
+    document.getElementById('f-ok').classList.remove('hidden');
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* ---------- Estado de la tienda (abierto/cerrado, hora Colombia) ---------- */
+  const estado = document.getElementById('estado-tienda');
+  try {
+    const partes = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', weekday: 'short', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+    const get = t => partes.find(p => p.type === t).value;
+    const dia = get('weekday'); const min = (+get('hour') % 24) * 60 + (+get('minute'));
+    const cierre = dia === 'Sat' ? 16 * 60 : (dia === 'Sun' ? 0 : 17 * 60);
+    const abierto = dia !== 'Sun' && min >= 8 * 60 && min < cierre;
+    estado.innerHTML = abierto
+      ? '<span class="w-2.5 h-2.5 rounded-full bg-wa"></span>Abierto ahora'
+      : '<span class="w-2.5 h-2.5 rounded-full bg-naranja"></span>Cerrado ahora · escríbenos y te respondemos al abrir';
+  } catch (e) { estado.remove(); }
+  document.getElementById('anio').textContent = new Date().getFullYear();
+
+  /* ---------- Respaldo si una imagen no carga ---------- */
+  const respaldo = img => img.closest('.img-wrap')?.classList.add('img-fb');
+  document.querySelectorAll('.img-wrap img').forEach(img => {
+    if (img.complete && img.naturalWidth === 0) respaldo(img);
+    img.addEventListener('error', () => respaldo(img));
+  });
+
+  /* ---------- Iconos ---------- */
+  if (window.lucide) lucide.createIcons();
+}
+</script>
+</body>
+</html>
